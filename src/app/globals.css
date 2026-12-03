@@ -1,0 +1,16 @@
+/* Load Tailwind CSS. */
+@import "tailwindcss";
+
+/* Map the font variables from layout.tsx to Tailwind's font-sans and font-serif utilities. */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif; /* body font */
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif; /* heading font */
+}
+
+/* Smooth scrolling for the section links, unless the reader prefers reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; } /* animate jumps to anchors */
+}
+
+/* Shared style for long form paragraphs. */
+.prose-body { font-size: 17px; line-height: 1.75; color: #374151; } /* comfortable reading size and colour */
