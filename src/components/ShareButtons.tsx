@@ -3,7 +3,7 @@
 import { useState } from "react"; // React hook for local state
 
 // The message shared alongside the link, kept short so WhatsApp shows it cleanly.
-const SHARE_TEXT = "Chemical Static: how to tell the difference between your actual life and a biological bottleneck. A calm guide to reading ferritin, B12 and vitamin D on Indian lab reports."; // share message
+const SHARE_TEXT = "You know you shouldn't take it personally, so why can't you stop? Sometimes it is a biological baseline running on thin margins. Chemical Static is a calm guide to telling the difference, and to reading ferritin, B12 and vitamin D on Indian lab reports."; // share message that leads with the same hook as the OG image
 
 // The share buttons component.
 export default function ShareButtons() { // renders share, WhatsApp, X and copy buttons

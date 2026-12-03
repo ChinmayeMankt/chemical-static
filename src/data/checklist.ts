@@ -17,7 +17,7 @@ export interface ChecklistGroup { // a titled group of items
   note?: { text: string; sources: string[] }; // an optional honest caveat shown under the group
 } // end of the ChecklistGroup shape
 
-// All three groups in order.
+// All four groups in order; ids never change so saved ticks keep mapping.
 export const CHECKLIST: ChecklistGroup[] = [ // start of the groups
   { // group 1 starts
     id: "panel", // key for the test panel
@@ -43,15 +43,28 @@ export const CHECKLIST: ChecklistGroup[] = [ // start of the groups
     ], // end of kitchen items
     note: { text: "Legumes: we did not find studies showing that discarding legume cooking water lowers pesticide or arsenic exposure, so that step is left out.", sources: [] }, // honest note on the dropped legume claim
   }, // group 2 ends
-  { // group 3 starts
+  { // air group starts
+    id: "air", // key for the new air exposure group
+    title: "3. Air exposure", // heading
+    intro: "Ways to lower fine particle exposure. The evidence differs for each step, and the notes say how.", // framing line
+    items: [ // air items
+      { id: "aqi", label: "Check the local AQI before long time outdoors or exercise", detail: "India's index bands PM2.5 from Good (0 to 30 µg/m³) to Severe (above 250 µg/m³). India's national advice is to avoid outdoor physical exertion if possible when the AQI is Poor (201 to 300) and to avoid outdoor physical activity at Very Poor (301 to 400) or worse. WHO Europe also advises checking local air quality indexes before planning outdoor activity.", sources: ["cpcb-aqi", "ncdc-asha-2024", "who-europe-2024"] }, // AQI check
+      { id: "respirator", label: "Use a well fitting N95 or FFP2 respirator on high AQI commutes", detail: "Guidance differs. India's national advice is a close fitted N95 or N99 mask outdoors at Very Poor AQI or worse. WHO does not recommend respirators as a general public measure because evidence of real world effectiveness is limited, and says they work only if approved, fitted, worn continuously and replaced. In one controlled trial in Beijing, 98 patients with coronary heart disease who wore a highly efficient face mask on a walk had lower blood pressure and higher heart rate variability. That trial did not measure mood.", sources: ["ncdc-asha-2024", "who-personal-qa", "langrish-2012"] }, // respirator with the disagreement stated
+      { id: "windows", label: "Keep windows and doors closed in high AQI hours and limit visible air leaks", detail: "WHO Europe advises that staying indoors during high pollution episodes works best when combined with closed windows and a building with little air leakage. We found no study of specific home sealing methods such as tape or draught strips, so treat those as general practice rather than tested steps.", sources: ["who-europe-2024"] }, // windows and leaks
+      { id: "smoke", label: "Avoid indoor smoke, including incense, candles and tobacco, especially on high AQI days", detail: "India's national advice lists indoor burning, candles and tobacco smoking as extra pollution sources to avoid at Very Poor AQI or worse. In experiments in an unoccupied California house, burning incense released organic fine particles at 7 to 31 mg per gram burned.", sources: ["ncdc-asha-2024", "ofodile-2024"] }, // indoor smoke and incense
+      { id: "hepa", label: "Run a HEPA air purifier in the bedroom", detail: "WHO Europe names HEPA portable air cleaners as the preferred option, advises placing them in the bedroom or main living area, and reports they reduced indoor PM2.5 to 40 to 72% of baseline. A systematic review found PM2.5 reductions of 22.6 to 92.0% with portable purifiers, but health evidence was limited and inconsistent. In a controlled trial where each student tested both a real purifier and a dummy purifier, true purifiers in Shanghai cut PM2.5 by 57% and lowered several inflammatory markers over 48 hours in 35 healthy students.", sources: ["who-europe-2024", "cheek-2021", "chen-2015"] }, // HEPA purifier
+    ], // end of air items
+    note: { text: "The studies cited in this group measure particle levels, blood pressure and inflammatory markers. We did not find a trial showing that these steps improve mood.", sources: [] }, // honest limit of the evidence
+  }, // air group ends
+  { // audit group starts
     id: "audit", // key for the 60 day audit
-    title: "3. The 60 day audit", // heading
+    title: "4. The 60 day audit", // heading, number moved from 3 to 4, id unchanged
     intro: "Change one thing, then measure. Sixty days is a practical review window, not a clinically validated period.", // framing line
     items: [ // audit items
       { id: "one", label: "Fix one verified deficiency first, with your doctor", detail: "Treating one confirmed problem at a time makes it easier to tell what helped.", sources: [] }, // one change at a time
-      { id: "baseline", label: "Rate today: rumination, reactivity, energy (1 to 10 each)", detail: "Write it down now, before treatment starts, so you compare against a record instead of memory.", sources: [] }, // baseline rating
+      { id: "baseline", label: "Rate today: rumination, reactivity, energy, and ease around people (1 to 10 each)", detail: "Write it down now, before treatment starts, so you compare against a record instead of memory.", sources: [] }, // baseline rating, id unchanged
       { id: "recheck", label: "Recheck the blood marker when your doctor advises", detail: "In one iron trial, investigators suggested checking blood markers after six weeks of treatment; fatigue improved over 12 weeks.", sources: ["vaucher-2012"] }, // retest timing
-      { id: "rerate", label: "At day 60, rate the same three things again and compare", detail: "If the number changed and the feeling did not, that is useful information for your doctor too.", sources: [] }, // reassess
+      { id: "rerate", label: "At day 60, rate the same four things again and compare", detail: "If the number changed and the feeling did not, that is useful information for your doctor too.", sources: [] }, // reassess, id unchanged; four items to match the baseline list
     ], // end of audit items
-  }, // group 3 ends
+  }, // audit group ends
 ]; // end of the groups

@@ -15,7 +15,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? PRODUCTION_URL; // WhatsApp 
 
 // Shared text used in several metadata fields.
 const title = "Chemical Static"; // page title
-const description = "How to tell the difference between your actual life and a biological bottleneck. Read ferritin, B12 and vitamin D on an Indian lab report, with sources."; // page description
+const description = "Why constructive criticism can feel like a personal attack when your biological baseline is depleted, and how to decode Indian lab ranges for ferritin, B12 and vitamin D."; // WhatsApp and search description, written without an em dash
 
 // Metadata Next.js turns into head tags, including Open Graph for WhatsApp and Twitter cards for X.
 export const metadata: Metadata = { // start of metadata

@@ -15,9 +15,24 @@ const STATE_STYLES: Record<BandState, { chip: string; bar: string; word: string 
 // Per marker input state: the text typed and the unit chosen.
 interface Entry { text: string; unit: string } // one marker's input
 
-// Build the starting entries from each marker's default value and primary unit.
+// An illustrative "lab normal" report used as a teaching example, not a real patient.
+const EXAMPLE_PRESET: Record<string, Entry> = { // values in each marker's primary unit
+  ferritin: { text: "18", unit: "ng/mL" }, // often prints as normal on Indian reports, below several evidence based cutoffs
+  b12: { text: "240", unit: "pg/mL" }, // inside the NICE indeterminate grey zone
+  vitd: { text: "22", unit: "ng/mL" }, // IOM and the 2011 Endocrine Society guideline disagree here
+}; // end of the example preset
+
+// Which preset button is selected: the teaching example, a cleared form, or the reader's own edits.
+type PresetMode = "example" | "clear" | "custom"; // the three modes of the button bar
+
+// Build empty entries in each marker's primary unit, used by Clear / Enter mine.
+function emptyEntries(): Record<string, Entry> { // returns blank fields keyed by marker id
+  return Object.fromEntries(MARKERS.map((m) => [m.id, { text: "", unit: m.primaryUnit }])); // units reset to the defaults
+} // end of emptyEntries
+
+// Build the starting entries from the illustrative example so a reader without a report can see the grey zones at once.
 function initialEntries(): Record<string, Entry> { // returns entries keyed by marker id
-  return Object.fromEntries(MARKERS.map((m) => [m.id, { text: String(m.defaultValue), unit: m.primaryUnit }])); // one entry per marker
+  return { ...EXAMPLE_PRESET }; // start on the teaching example; units are already the defaults
 } // end of initialEntries
 
 // Work out the reading in primary units and its band; returns undefined when the input is empty or invalid.
@@ -38,23 +53,30 @@ function fmt(n: number): string { // returns a short string
 export default function Decoder() { // renders the interactive lab report decoder
   const [sex, setSex] = useState<Sex>("female"); // selected sex for sex specific ferritin cutoffs
   const [entries, setEntries] = useState<Record<string, Entry>>(initialEntries); // typed values and units
+  const [preset, setPreset] = useState<PresetMode>("example"); // which button in the preset bar is active
   const [copied, setCopied] = useState(false); // whether the questions were just copied
 
   // Read every marker once per render so the cards and summary agree.
   const readings = useMemo(() => MARKERS.map((m) => ({ marker: m, reading: readEntry(m, entries[m.id], sex) })), [entries, sex]); // list of marker plus reading
 
-  // Update one marker's typed text.
-  const setText = (id: string, text: string) => setEntries((prev) => ({ ...prev, [id]: { ...prev[id], text } })); // keep the unit, change the text
+  // Update one marker's typed text and mark the form as the reader's own values.
+  const setText = (id: string, text: string) => { // keep the unit, change the text
+    setEntries((prev) => ({ ...prev, [id]: { ...prev[id], text } })); // write the new number
+    setPreset("custom"); // the example button should no longer look selected
+  }; // end of setText
 
   // Change one marker's unit and convert the current value so the reading stays the same.
-  const setUnit = (marker: Marker, unit: string) => setEntries((prev) => { // update with conversion
-    const old = prev[marker.id]; // the current entry
-    const raw = parseFloat(old.text); // the current number
-    const from = marker.units.find((u) => u.unit === old.unit)?.toPrimary ?? 1; // factor from the old unit
-    const to = marker.units.find((u) => u.unit === unit)?.toPrimary ?? 1; // factor from the new unit
-    const text = Number.isNaN(raw) ? old.text : fmt((raw * from) / to); // convert only when there is a number
-    return { ...prev, [marker.id]: { text, unit } }; // save the converted text and the new unit
-  }); // end of setUnit
+  const setUnit = (marker: Marker, unit: string) => { // update with conversion
+    setEntries((prev) => { // write the converted value
+      const old = prev[marker.id]; // the current entry
+      const raw = parseFloat(old.text); // the current number
+      const from = marker.units.find((u) => u.unit === old.unit)?.toPrimary ?? 1; // factor from the old unit
+      const to = marker.units.find((u) => u.unit === unit)?.toPrimary ?? 1; // factor from the new unit
+      const text = Number.isNaN(raw) ? old.text : fmt((raw * from) / to); // convert only when there is a number
+      return { ...prev, [marker.id]: { text, unit } }; // save the converted text and the new unit
+    }); // end of the state updater
+    setPreset("custom"); // a unit change is also the reader's own input
+  }; // end of setUnit
 
   // Count readings by state for the summary card.
   const counts = readings.reduce((acc, r) => { if (r.reading) acc[r.reading.band.state] += 1; return acc; }, { low: 0, grey: 0, adequate: 0, high: 0 } as Record<BandState, number>); // tally of states
@@ -89,6 +111,12 @@ export default function Decoder() { // renders the interactive lab report decode
         <strong className="font-semibold text-slate-800">Education only.</strong> This decoder explains biochemistry and lab literacy. It is not medical advice and cannot diagnose anything. Discuss your lab values with a physician. {/* the note text */}
       </p> {/* end of note */}
 
+      <div className="flex flex-wrap items-center gap-2"> {/* preset button bar */}
+        <button type="button" onClick={() => { setEntries({ ...EXAMPLE_PRESET }); setPreset("example"); }} aria-pressed={preset === "example"} className={`rounded-full px-4 py-1.5 text-sm ring-1 transition ${preset === "example" ? "bg-slate-900 text-white ring-slate-900" : "bg-white text-slate-700 ring-slate-300 hover:ring-slate-400"}`}>Example: &quot;Lab normal&quot; Indian report</button> {/* loads the teaching example and resets units to the defaults */}
+        <button type="button" onClick={() => { setEntries(emptyEntries()); setPreset("clear"); }} aria-pressed={preset === "clear"} className={`rounded-full px-4 py-1.5 text-sm ring-1 transition ${preset === "clear" ? "bg-slate-900 text-white ring-slate-900" : "bg-white text-slate-700 ring-slate-300 hover:ring-slate-400"}`}>Clear / Enter mine</button> {/* blanks the fields and resets units so the reader can type a real report */}
+      </div> {/* end of preset button bar */}
+      <p className="text-sm text-slate-500">{preset === "example" ? "Illustrative example, not a real patient. These numbers can print as normal on an Indian report while still sitting in a grey zone. Replace them with your own values when you have them." : "Enter the numbers on your report and pick the unit your lab used."}</p> {/* explains the example, or prompts for a real report */}
+
       <fieldset className="flex flex-wrap items-center gap-3"> {/* sex toggle group */}
         <legend className="mb-2 w-full text-sm font-medium text-slate-700">Sex (changes the WHO upper cutoff for ferritin)</legend> {/* label for the toggle */}
         {(["female", "male"] as Sex[]).map((s) => ( /* one button per option */
@@ -99,7 +127,6 @@ export default function Decoder() { // renders the interactive lab report decode
         <span className="text-xs text-slate-500">WHO uses 150 ng/mL for menstruating women and 200 for men and women who no longer menstruate.<Cite ids={["who-ferritin-2020"]} /></span> {/* explains the cutoff difference */}
       </fieldset> {/* end of toggle group */}
 
-      <p className="text-sm text-slate-500">Example values are loaded. Replace them with the numbers on your report and pick the unit your lab used.</p> {/* instruction line */}
 
       <div className="grid gap-5"> {/* stack of marker cards */}
         {readings.map(({ marker, reading }) => { /* one card per marker */
