@@ -102,7 +102,7 @@ export default function Home() { // renders the whole page
         <StatStrip stats={DECODER_STATS} /> {/* three card stat strip above the decoder */}
         <h3 className="mt-12 font-serif text-2xl font-semibold text-gray-900">Decode your lab report</h3> {/* clean subheading right above the decoder */}
         <div className="prose-body mt-3 space-y-4"> {/* short decoder intro */}
-          <p>Reports from labs such as Dr Lal PathLabs, Thyrocare, SRL (now Agilus) and Metropolis print a reference range next to each value. That range comes from the lab and its method. It can differ from the cutoffs guidelines use to define deficiency, and guidelines sometimes differ from each other. The decoder reads your number against all of them and labels how strong the evidence is.</p> {/* the existing intro, moved under the h3 */}
+          <p>Reports from labs print a reference range next to each value. That range comes from the lab and its method. It can differ from the cutoffs guidelines use to define deficiency, and guidelines sometimes differ from each other. The decoder reads your number against all of them and labels how strong the evidence is.</p> {/* the existing intro, moved under the h3 */}
         </div> {/* end of the decoder intro */}
         <div className="mt-6"><Decoder /></div> {/* the interactive decoder, shown before the label legend so it appears sooner on a phone */}
         <details className="mt-6 rounded-lg bg-white px-4 py-3 text-sm ring-1 ring-gray-200"> {/* collapsed legend, one line until opened */}
