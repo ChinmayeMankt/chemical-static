@@ -1,7 +1,7 @@
 // This file lists every source the site cites, so each claim can be traced to a real document.
 
 // The kinds of evidence a source can be, used to label it honestly on the page.
-export type SourceKind = "Guideline" | "Randomised trial" | "Meta analysis" | "Cohort study" | "Diagnostic study" | "Review" | "Government data" | "Standard" | "Fact sheet" | "Lab study" | "Report"; // allowed evidence labels
+export type SourceKind = "Guideline" | "Randomised trial" | "Meta analysis" | "Cohort study" | "Diagnostic study" | "Review" | "Government data" | "Standard" | "Fact sheet" | "Lab study" | "Report" | "Survey study"; // allowed evidence labels, Survey study added for a peer reviewed analysis of national survey data
 
 // The shape of one source entry.
 export interface Source { // one cited document
@@ -61,6 +61,12 @@ export const SOURCES: Source[] = [ // start of the source list
   { id: "chen-2015", title: "Cardiopulmonary benefits of reducing indoor particles of outdoor origin: a randomized, double blind crossover trial of air purifiers (Chen et al.)", publisher: "Journal of the American College of Cardiology", year: 2015, kind: "Randomised trial", url: "https://pubmed.ncbi.nlm.nih.gov/26022815/" }, // air purifier crossover trial in Shanghai
   { id: "cheek-2021", title: "Portable air purification: review of impacts on indoor air quality and health (Cheek et al.)", publisher: "Science of the Total Environment", year: 2021, kind: "Review", url: "https://pubmed.ncbi.nlm.nih.gov/33121763/" }, // systematic review of purifiers
   { id: "ofodile-2024", title: "Characterizing PM2.5 emissions and temporal evolution of organic composition from incense burning in a California residence (Ofodile et al.)", publisher: "Environmental Science and Technology", year: 2024, kind: "Lab study", url: "https://pubmed.ncbi.nlm.nih.gov/38437595/" }, // incense PM2.5 emissions
+  { id: "cnns-thematic-2019", title: "Adolescents, Diets and Nutrition: Growing well in a changing world (CNNS Thematic Report, Issue 1)", publisher: "UNICEF India / Ministry of Health and Family Welfare", year: 2019, kind: "Report", url: "https://www.unicef.org/india/sites/unicef.org.india/files/2020-02/CNNS-Thematic-Report-Adolescents-Diets-and-Nutrition.pdf" }, // CNNS adolescent micronutrient table: 14% girls and 21% boys with none of six deficiencies
+  { id: "cnns-iron-2021", title: "Prevalence of Iron Deficiency and its Sociodemographic Patterning in Indian Children and Adolescents: Findings from the Comprehensive National Nutrition Survey 2016 to 18 (Kulkarni et al.)", publisher: "Journal of Nutrition", year: 2021, kind: "Survey study", url: "https://pubmed.ncbi.nlm.nih.gov/34049401/" }, // peer reviewed cross sectional analysis of CNNS ferritin data, not a government dataset itself
+  { id: "nfhs5-anemia-2022", title: "Anaemia Mukt Bharat: State and UT wise Anaemia Prevalence (NFHS 5, 2019 to 21)", publisher: "Press Information Bureau, Ministry of Health and Family Welfare, Government of India", year: 2022, kind: "Government data", url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1795421" }, // national and NCT of Delhi anaemia table from NFHS 5
+  { id: "who-iron-indicators-2012", title: "The rationale for selecting and standardizing iron status indicators (Lynch), in Priorities in the assessment of vitamin A and iron status in populations", publisher: "World Health Organization", year: 2012, kind: "Report", url: "https://www.who.int/docs/default-source/micronutrients/background-paper3-report-assessment-vitaandiron-status.pdf?sfvrsn=20d7c1ff_2" }, // stages of iron deficiency: low stores first, anaemia last
+  { id: "lal-ferritin-2024", title: "Ferritin Test: purpose and results (Dr Lal PathLabs blog)", publisher: "Dr Lal PathLabs", year: 2024, kind: "Fact sheet", url: "https://www.lalpathlabs.com/blog/ferritin-test/" }, // published ranges of 24 to 336 for men and 11 to 307 for women
+  { id: "pharmeasy-ferritin-2026", title: "Ferritin Test: procedure, preparation, range and price", publisher: "PharmEasy", year: 2026, kind: "Fact sheet", url: "https://pharmeasy.in/diagnostics/tests/ferritin-73" }, // published ranges of 21.81 to 274.66 for men and 4.63 to 204.00 for women
 ]; // end of the source list
 
 // Look up a source's citation number (1 based) from its id.

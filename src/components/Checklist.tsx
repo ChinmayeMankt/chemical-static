@@ -60,6 +60,14 @@ export default function Checklist() { // renders the three groups with saved tic
             })} {/* end of rows */}
           </ul> {/* end of list */}
           {group.note && <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{group.note.text}<Cite ids={group.note.sources} /></p>} {/* optional honest caveat */}
+          {group.notes && ( /* only groups with longer detail get a drawer */
+            <details className="mt-4 rounded-lg bg-[#FAFAFA] px-3 py-2 text-sm text-gray-600 ring-1 ring-gray-200"> {/* collapsed by default */}
+              <summary className="cursor-pointer font-medium text-gray-700">Study &amp; guideline notes</summary> {/* drawer title as specified */}
+              {group.notes.map((n) => ( /* one paragraph per note */
+                <p key={n.text} className="mt-2 leading-relaxed">{n.text}<Cite ids={n.sources} /></p> /* the note with its citations */
+              ))} {/* end of notes */}
+            </details> /* end of the drawer */
+          )} {/* end of optional drawer */}
         </div> /* end of group card */
       ))} {/* end of groups */}
     </div> /* end of stack */

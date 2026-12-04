@@ -15,7 +15,7 @@ export default function CausalMap() { // renders the four rows
   return ( // start of markup
     <div className="mt-8"> {/* wrapper */}
       <h3 className="font-serif text-2xl font-semibold text-gray-900">How biology becomes thought</h3> {/* map heading */}
-      <p className="mt-2 text-sm leading-relaxed text-gray-600">Each row reads left to right: the exposure, what it does in the brain, and how that can feel. The feeling column says what it can feel like, not what it causes. Open Biochemistry and study details for the exact names and figures.</p> {/* how to read, plus a pointer to the drawers */}
+      <p className="mt-2 text-sm leading-relaxed text-gray-600">Each row pairs an exposure with what it does in the brain, then how people describe it next to what the studies actually measured.</p> {/* one crisp sentence on how to read the map */}
       <div className="mt-4 hidden grid-cols-[10rem_1fr_1fr] gap-4 px-4 text-[11px] font-semibold uppercase tracking-wider text-gray-500 md:grid"> {/* column headers, desktop only */}
         <span>Exposure</span> {/* column 1 */}
         <span>What it does in the brain</span> {/* column 2 */}
@@ -35,7 +35,8 @@ export default function CausalMap() { // renders the four rows
             </div> {/* end of brain column */}
             <div className="mt-3 md:mt-0"> {/* feeling column */}
               <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500 md:hidden">How it can feel</p> {/* label shown on mobile only */}
-              <p className="mt-1 text-sm leading-relaxed text-gray-700 md:mt-0">{r.feel}<Cite ids={r.feelSources} /></p> {/* can feel like wording */}
+              {r.lived && <p className="mt-1 text-sm leading-relaxed text-gray-700 md:mt-0">{r.lived}</p>} {/* everyday description first, no citation because it is not a study finding */}
+              <p className={`text-sm leading-relaxed text-gray-700 ${r.lived ? "mt-2" : "mt-1 md:mt-0"}`}><span className="font-medium text-gray-900">What the studies measured. </span>{r.feel}<Cite ids={r.feelSources} /></p> {/* measured findings, with the citation attached only here */}
             </div> {/* end of feeling column */}
             {r.technical && ( /* only render a drawer when technical text is present */
               <details className="mt-3 rounded-lg bg-[#FAFAFA] px-3 py-2 text-sm text-gray-600 ring-1 ring-gray-200 md:col-span-3"> {/* full width drawer under the three columns */}

@@ -22,7 +22,7 @@ export default function OpengraphImage() { // returns the rendered image
     ( // start of the image layout
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#FAFAFA", padding: "56px 64px", fontFamily: "serif" }}> {/* full canvas with slightly tighter padding so the hook still fits */}
         <div style={{ display: "flex", fontSize: 22, letterSpacing: 4, color: "#0F766E", textTransform: "uppercase", fontFamily: "sans-serif" }}>Chemical Static</div> {/* brand eyebrow, matches the landing page */}
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 64, color: "#111827", lineHeight: 1.15, maxWidth: 1040, fontWeight: 700 }}> {/* hook as the main headline, large enough to read in a WhatsApp thumbnail */}
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 52, color: "#111827", lineHeight: 1.15, maxWidth: 1040, fontWeight: 700 }}> {/* hook as the main headline, large enough to read in a WhatsApp thumbnail */}
           <div style={{ display: "flex" }}>{"You know you shouldn't take it personally."}</div> {/* line 1 of the hook, apostrophes kept in a JS string */}
           <div style={{ display: "flex" }}>{"So why can't you stop?"}</div> {/* line 2 of the hook, kept as one unit */}
         </div> {/* end of the two line hook */}
